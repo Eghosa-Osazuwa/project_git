@@ -22,3 +22,14 @@ SMOGrun.loadSystem(Grofile=SMOG_grofile, Topfile=SMOG_topfile, Xmlfile=SMOG_xmlf
 #Create the context, and prepare the simulation to run
 SMOGrun.createSimulation()
 
+#Perform L-BFGS energy minimization
+SMOGrun.minimize(tolerance=1,reportInterval=100,minTrajectory='mintraj.dcd')
+
+#Decide how frequently to save data
+SMOGrun.createReporters(trajectory=True, energies=True, energy_components=True, interval=10**3)
+
+#Launch the simulation
+SMOGrun.run(nsteps=10**6, report=True, interval=10**3)
+
+#Note: One can also run for clock time, rather than number of timesteps. For example, to run for 10 hours, you could use: SMOGrun.runForClockTime(time=10)
+                      
