@@ -33,3 +33,4 @@ SMOGrun.run(nsteps=10**6, report=True, interval=10**3)
 
 #Note: One can also run for clock time, rather than number of timesteps. For example, to run for 10 hours, you could use: SMOGrun.runForClockTime(time=10)
                       
+echo "this is good"
